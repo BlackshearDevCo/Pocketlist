@@ -9,6 +9,7 @@ interface Item {
   imageUrl: string | null
   linkUrl: string | null
   notes: string | null
+  priority: string | null
   bundleId: string | null
 }
 
@@ -38,6 +39,21 @@ function bundleTotal(items: Item[]): string | null {
   return priced.reduce((sum, i) => sum + (i.price ?? 0), 0).toFixed(2)
 }
 
+const priorityBadge: Record<string, string> = {
+  HIGH: 'badge-high',
+  MEDIUM: 'badge-medium',
+  LOW: 'badge-low',
+}
+
+function PriorityBadge({ priority }: { priority: string | null }) {
+  if (!priority) return null
+  return (
+    <span className={`${priorityBadge[priority]} flex-shrink-0`}>
+      {priority.charAt(0) + priority.slice(1).toLowerCase()}
+    </span>
+  )
+}
+
 function ItemRow({ item }: { item: Item }) {
   return (
     <li className="flex items-center gap-3">
@@ -46,7 +62,10 @@ function ItemRow({ item }: { item: Item }) {
         <img src={item.imageUrl} alt="" className="w-10 h-10 rounded-lg object-cover flex-shrink-0" />
       )}
       <div className="flex-1 min-w-0">
-        <p className="text-sm text-warm-700 break-words">{item.title}</p>
+        <div className="flex items-start justify-between gap-2">
+          <p className="text-sm text-warm-700 break-words min-w-0">{item.title}</p>
+          <PriorityBadge priority={item.priority} />
+        </div>
         {item.price !== null && (
           <p className="text-xs text-warm-400">${Number(item.price).toFixed(2)}</p>
         )}
@@ -145,7 +164,10 @@ export default function MemberCard({ member, isMe }: Props) {
                               <img src={item.imageUrl} alt="" className="w-8 h-8 rounded-lg object-cover flex-shrink-0" />
                             )}
                             <div className="flex-1 min-w-0">
-                              <p className="text-sm text-warm-700 break-words">{item.title}</p>
+                              <div className="flex items-start justify-between gap-2">
+                                <p className="text-sm text-warm-700 break-words min-w-0">{item.title}</p>
+                                <PriorityBadge priority={item.priority} />
+                              </div>
                               {item.price !== null && <p className="text-xs text-warm-400">${Number(item.price).toFixed(2)}</p>}
                               {item.notes && <p className="text-xs text-warm-400 mt-0.5 break-words">{item.notes}</p>}
                             </div>

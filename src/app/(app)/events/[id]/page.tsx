@@ -222,6 +222,7 @@ export default async function EventDetailPage({ params }: { params: { id: string
                     imageUrl: item.imageUrl,
                     linkUrl: item.linkUrl,
                     notes: item.notes,
+                    priority: item.priority,
                     bundleId: item.bundleId,
                   })),
                 } : null,
