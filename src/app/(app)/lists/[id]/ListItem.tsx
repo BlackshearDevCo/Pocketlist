@@ -88,7 +88,7 @@ export default function ListItem({ item, listId, bundled = false }: Props) {
               </span>
             )}
             <Link href={`/lists/${listId}/items/${item.id}/edit`}
-              className="text-xs text-warm-400 hover:text-brand md:opacity-0 md:group-hover:opacity-100 transition-all px-2 py-1 -mx-2 -my-1">
+              className="text-xs font-medium text-warm-400 hover:text-brand transition-colors px-2 py-1 -mx-2 -my-1">
               Edit
             </Link>
           </div>

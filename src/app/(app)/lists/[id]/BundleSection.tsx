@@ -94,7 +94,7 @@ export default function BundleSection({ bundle, items, listId }: Props) {
           </p>
         </div>
 
-        <div className="flex items-center gap-1 opacity-0 group-hover/bundle:opacity-100 transition-opacity">
+        <div className="flex items-center gap-1">
           <button
             onClick={() => setEditing(true)}
             className="p-1.5 text-warm-300 hover:text-warm-500 transition-colors rounded-lg hover:bg-warm-100"
